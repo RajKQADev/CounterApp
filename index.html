@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DOM Counter Practice</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #f1f5f9;
+    }
+    .container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 24px;
+      width: 300px;
+      text-align: center;
+    }
+    .display {
+      font-size: 3rem;
+      margin: 20px 0;
+      font-weight: bold;
+      color: #111;
+    }
+    button {
+      padding: 10px 16px;
+      margin: 4px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .inc { background: #2563eb; color: white; }
+    .dec { background: #e5e7eb; color: black; }
+    .reset { background: #ef4444; color: white; }
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <!-- We'll create everything inside here using JavaScript -->
+  </div>
+
+  <script>
+
+    const app = document.getElementById("app");
+    // JS will go here — step by step we’ll add logic
+    const heading = document.createElement("h1");
+    heading.innerText = "Counter App";
+    document.getElementById("app").appendChild(heading)
+
+    const div = document.createElement("div");
+    const increase = document.createElement("button")
+    const decrease = document.createElement("button")
+    const reset = document.createElement("button");
+
+    div.className = "display";
+    div.innerText = 0;
+
+    increase.className = "increase";
+    increase.innerText="Increasing"
+
+    decrease.className = "decrease";
+    decrease.innerText = "Decreasing"
+
+    reset.className = "reset";
+    reset.innerText = "Reset";
+
+    app.appendChild(div);
+    app.appendChild(increase);
+    app.appendChild(decrease);
+    app.appendChild(reset);
+
+
+    let count = 0;
+    function updateDisplay(){
+        div.innerText = count;
+    }
+
+    increase.addEventListener("click",()=>{
+        count++;
+        updateDisplay();
+    })
+
+    decrease.addEventListener("click", ()=>{
+        if(count>0){
+        count--;
+        updateDisplay();}
+    })
+
+    reset.addEventListener("click",()=>{
+        count=0;
+        updateDisplay();
+    })
+
+
+  </script>
+</body>
+</html>
